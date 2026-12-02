@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Supabase test</title>
+<body style="font-family:sans-serif;padding:20px">
+<h2>Supabase connection test</h2><pre id="out" style="font-size:16px;white-space:pre-wrap"></pre>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(async () => {
+  const o = document.getElementById('out'); const log = t => o.textContent += t + '\n';
+  const c = window.CBDN_CONFIG;
+  if (!c) { log('FAIL: config.js did not load'); return; }
+  log('URL: ' + c.url);
+  log('Key starts: ' + String(c.key).slice(0, 12) + '...  length ' + String(c.key).length);
+  if (!window.supabase) { log('FAIL: supabase library did not load'); return; }
+  const sb = supabase.createClient(c.url, c.key);
+  let r = await sb.from('docs').upsert({ coll: 'test', id: 't1', data: { ok: true } });
+  log('WRITE: ' + (r.error ? 'FAIL ' + JSON.stringify(r.error) : 'OK'));
+  r = await sb.from('docs').select('id,data').eq('coll', 'test');
+  log('READ: ' + (r.error ? 'FAIL ' + JSON.stringify(r.error) : 'OK ' + JSON.stringify(r.data)));
+  r = await sb.from('docs').delete().eq('coll', 'test');
+  log('DELETE: ' + (r.error ? 'FAIL ' + JSON.stringify(r.error) : 'OK'));
+})();
+</script>
