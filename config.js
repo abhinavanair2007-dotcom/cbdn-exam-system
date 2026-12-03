@@ -1,4 +1,4 @@
 window.CBDN_CONFIG = {
   url: 'https://gljzggjibfjpqqiqcmef.supabase.co',
-  key: 'sb_publishable_1Iv-LvLA3H5uy1QKu0Vq2g_4-khFyQE'
+  key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsanpnZ2ppYmZqcHFxaXFjbWVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMzkxMjMsImV4cCI6MjExMTcxNTEyM30.gx01CqiGdhG3cBl03okywkS2p9tkMeCroMbt-il33zQ'
 };
