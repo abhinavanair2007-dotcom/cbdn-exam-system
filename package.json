@@ -1,5 +1,1 @@
-{
-  "name": "cbdn-exam",
-  "private": true,
-  "scripts": { "build": "node build.js", "start": "node build.js && npx serve public" }
-}
+{ "name": "cbdn-exam", "private": true, "scripts": { "build": "node build.js" } }

@@ -1,4 +1,3 @@
-/* Makes Supabase look like the Firestore-style db the app expects. */
 function makeSupabaseDb() {
   const sb = supabase.createClient(CBDN_CONFIG.url, CBDN_CONFIG.key);
   const listeners = {};
@@ -10,9 +9,13 @@ function makeSupabaseDb() {
     })
     .subscribe();
 
-  const chk = r => { if (r.error) throw r.error; return r; };
+  const chk = r => { if (r.error) { console.error('Supabase error:', r.error); throw r.error; } return r; };
 
   return {
+    async _check() {
+      const r = await sb.from('docs').select('id').limit(1);
+      return r.error ? (r.error.message || JSON.stringify(r.error)) : null;
+    },
     collection(c) {
       const blob = c === 'blobs';
       return {
